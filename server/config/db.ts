@@ -7,8 +7,12 @@ const dbConfig = {
   host: process.env.DB_HOST || 'localhost',
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'plottea_db',
+  database: process.env.DB_NAME || 'plottea',
   port: parseInt(process.env.DB_PORT || '3306', 10),
+  
+  // Konfigurasi SSL untuk Vercel / Cloud Database
+  ssl: process.env.DB_HOST && process.env.DB_HOST !== 'localhost' ? { rejectUnauthorized: false } : undefined,
+  
   waitForConnections: true,
   // Limit connection count on serverless Vercel to avoid reaching MySQL connection limits
   connectionLimit: isVercel ? 2 : 10,
